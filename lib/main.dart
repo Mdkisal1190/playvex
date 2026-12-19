@@ -278,7 +278,7 @@ class HomePage extends StatelessWidget {
               CategoryTile(icon: Icons.music_note_rounded, title: 'Music', color: Color(0xFFFFC83D), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Music')))),
               CategoryTile(icon: Icons.live_tv_rounded, title: 'Live TV', color: Color(0xFF8C72FF), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Live TV')))),
               CategoryTile(icon: Icons.sports_esports_rounded, title: 'Gaming', color: Color(0xFF39BDA5), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Gaming')))),
-              CategoryTile(icon: Icons.play_circle_rounded, title: 'Videos', color: Color(0xFF5EA5FF), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const Scaffold(appBar: AppBar(title: Text('PLAYVEX Videos')), body: SafeArea(child: SingleChildScrollView(child: LiveVideoFeed())))))),
+              CategoryTile(icon: Icons.play_circle_rounded, title: 'Videos', color: Color(0xFF5EA5FF), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => Scaffold(appBar: AppBar(title: Text('PLAYVEX Videos')), body: SafeArea(child: SingleChildScrollView(child: LiveVideoFeed())))))),
             ],
           )),
         ),
