@@ -495,7 +495,7 @@ class ProfilePage extends StatelessWidget {
             child: Icon(Icons.account_circle_rounded, color: pvYellow),
           ),
           title: Text('Welcome to PLAYVEX'),
-          subtitle: Text('Sign in and cloud sync will be added in a future milestone.'),
+          subtitle: Text('You are browsing as a guest. Sign-in will be optional for cloud sync.'),
         ),
         const SizedBox(height: 12),
         const Divider(color: pvCard),
