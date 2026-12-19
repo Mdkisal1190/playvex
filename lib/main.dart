@@ -134,7 +134,7 @@ class HomePage extends StatelessWidget {
                   const Text('Discover, play and organize media in one place.', style: TextStyle(color: Color(0xFFC5C0C8), fontSize: 13)),
                   const SizedBox(height: 18),
                   FilledButton.icon(
-                    onPressed: () {},
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BrowserPage())),
                     style: FilledButton.styleFrom(backgroundColor: pvRed, foregroundColor: Colors.white),
                     icon: const Icon(Icons.explore_rounded, size: 18),
                     label: const Text('Open browser'),
