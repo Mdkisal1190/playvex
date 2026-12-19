@@ -51,8 +51,9 @@ class _BrowserPageState extends State<BrowserPage> {
   void openAddress() {
     final raw = addressController.text.trim();
     if (raw.isEmpty) return;
+    final looksLikeAddress = raw.contains('.') && !raw.contains(' ');
     final candidate = raw.contains('://') ? raw : 'https://$raw';
-    final uri = Uri.tryParse(candidate);
+    final uri = looksLikeAddress ? Uri.tryParse(candidate) : Uri.https('www.google.com', '/search', {'q': raw});
     if (uri == null || !uri.hasAuthority ||
         (uri.scheme != 'https' && uri.scheme != 'http')) {
       ScaffoldMessenger.of(context).showSnackBar(
