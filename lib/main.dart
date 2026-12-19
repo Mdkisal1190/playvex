@@ -16,11 +16,11 @@ void main() {
 const Color pvBackground = Color(0xFF09090D);
 const Color pvSurface = Color(0xFF15151D);
 const Color pvCard = Color(0xFF1D1D27);
-const Color pvRed = Color(0xFFFF343D);
-const Color pvYellow = Color(0xFFFFD43B);
+const Color pvRed = Color(0xFF02569B);
+const Color pvYellow = Color(0xFF13B9FD);
 const Color pvMuted = Color(0xFF9A9AA8);
 
-/// PLAYVEX's in-app brand mark.
+/// PLAYVEX brand mark matching the existing white-and-blue launcher look.
 class PlayvexLogo extends StatelessWidget {
   final double size;
   final double radius;
@@ -34,27 +34,52 @@ class PlayvexLogo extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
+        color: Colors.white,
         borderRadius: BorderRadius.circular(radius),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [pvRed, Color(0xFFFF7A36), pvYellow],
-        ),
         boxShadow: [
           BoxShadow(
-            color: pvRed.withValues(alpha: 0.22),
+            color: const Color(0xFF02569B).withValues(alpha: 0.18),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      child: Icon(
-        Icons.play_arrow_rounded,
-        color: const Color(0xFF09090D),
-        size: size * 0.78,
+      padding: EdgeInsets.all(size * 0.17),
+      child: CustomPaint(
+        size: Size.square(size * 0.66),
+        painter: _PlayvexFlutterMarkPainter(),
       ),
     );
   }
+}
+
+class _PlayvexFlutterMarkPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final blue = Paint()..color = const Color(0xFF02569B);
+    final lightBlue = Paint()..color = const Color(0xFF13B9FD);
+    final navy = Paint()..color = const Color(0xFF012B50);
+
+    Path parallelogram(double left, double top, double right, double bottom) {
+      final slant = size.width * 0.30;
+      return Path()
+        ..moveTo(left + slant, top)
+        ..lineTo(right, top)
+        ..lineTo(right - slant, bottom)
+        ..lineTo(left, bottom)
+        ..close();
+    }
+
+    canvas.drawPath(parallelogram(size.width * 0.08, size.height * 0.05,
+        size.width * 0.94, size.height * 0.31), blue);
+    canvas.drawPath(parallelogram(size.width * 0.08, size.height * 0.39,
+        size.width * 0.72, size.height * 0.65), lightBlue);
+    canvas.drawPath(parallelogram(size.width * 0.34, size.height * 0.70,
+        size.width * 0.94, size.height * 0.96), navy);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class PlayvexApp extends StatelessWidget {
