@@ -85,7 +85,8 @@ const List<SiteShortcut> _builtInSites = [
 ];
 
 class SitesHubPage extends StatefulWidget {
-  const SitesHubPage({super.key});
+  final String initialGroup;
+  const SitesHubPage({super.key, this.initialGroup = 'All'});
 
   @override
   State<SitesHubPage> createState() => _SitesHubPageState();
@@ -109,6 +110,7 @@ class _SitesHubPageState extends State<SitesHubPage> {
   @override
   void initState() {
     super.initState();
+    _selectedGroup = widget.initialGroup;
     _loadSavedSites();
   }
 
