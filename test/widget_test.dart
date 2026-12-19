@@ -3,10 +3,10 @@ import 'package:playvex/main.dart';
 import 'package:playvex/shared_link_page.dart';
 
 void main() {
-  testWidgets('PLAYVEX home screen renders', (tester) async {
+  testWidgets('PLAYVEX discovery home renders for guests', (tester) async {
     await tester.pumpWidget(const PlayvexApp());
     expect(find.text('PLAYVEX'), findsOneWidget);
-    expect(find.text('YOUR MEDIA,\nYOUR WAY.'), findsOneWidget);
+    expect(find.text('PLAY MORE. DISCOVER MORE.'), findsOneWidget);
   });
 
   test('shared URL is extracted from text and trailing punctuation is removed', () {
