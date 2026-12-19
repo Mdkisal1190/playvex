@@ -233,12 +233,12 @@ class HomePage extends StatelessWidget {
           child: SizedBox(height: 91, child: ListView(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             scrollDirection: Axis.horizontal,
-            children: const [
-              CategoryTile(icon: Icons.movie_rounded, title: 'Movies', color: Color(0xFFFF565F)),
-              CategoryTile(icon: Icons.music_note_rounded, title: 'Music', color: Color(0xFFFFC83D)),
-              CategoryTile(icon: Icons.live_tv_rounded, title: 'Live TV', color: Color(0xFF8C72FF)),
-              CategoryTile(icon: Icons.sports_esports_rounded, title: 'Gaming', color: Color(0xFF39BDA5)),
-              CategoryTile(icon: Icons.play_circle_rounded, title: 'Videos', color: Color(0xFF5EA5FF)),
+            children: [
+              CategoryTile(icon: Icons.movie_rounded, title: 'Movies', color: Color(0xFFFF565F), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Movies & Shows')))),
+              CategoryTile(icon: Icons.music_note_rounded, title: 'Music', color: Color(0xFFFFC83D), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Music')))),
+              CategoryTile(icon: Icons.live_tv_rounded, title: 'Live TV', color: Color(0xFF8C72FF), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Live TV')))),
+              CategoryTile(icon: Icons.sports_esports_rounded, title: 'Gaming', color: Color(0xFF39BDA5), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Gaming')))),
+              CategoryTile(icon: Icons.play_circle_rounded, title: 'Videos', color: Color(0xFF5EA5FF), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Favorite')))),
             ],
           )),
         ),
@@ -343,21 +343,26 @@ class CategoryTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final Color color;
-  const CategoryTile({super.key, required this.icon, required this.title, required this.color});
+  final VoidCallback? onTap;
+  const CategoryTile({super.key, required this.icon, required this.title, required this.color, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 82,
-      margin: const EdgeInsets.only(right: 12),
-      decoration: BoxDecoration(color: pvCard, borderRadius: BorderRadius.circular(18)),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: color, size: 27),
-          const SizedBox(height: 8),
-          Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
-        ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: onTap,
+      child: Container(
+        width: 82,
+        margin: const EdgeInsets.only(right: 12),
+        decoration: BoxDecoration(color: pvCard, borderRadius: BorderRadius.circular(18)),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: color, size: 27),
+            const SizedBox(height: 8),
+            Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+          ],
+        ),
       ),
     );
   }
