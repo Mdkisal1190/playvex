@@ -20,7 +20,7 @@ const Color pvRed = Color(0xFFFF343D);
 const Color pvYellow = Color(0xFFFFD43B);
 const Color pvMuted = Color(0xFF9A9AA8);
 
-/// Matches the default PLAYVEX launcher icon: white rounded square with Flutter mark.
+/// PLAYVEX's in-app brand mark.
 class PlayvexLogo extends StatelessWidget {
   final double size;
   final double radius;
@@ -34,10 +34,25 @@ class PlayvexLogo extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Colors.white,
         borderRadius: BorderRadius.circular(radius),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [pvRed, Color(0xFFFF7A36), pvYellow],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: pvRed.withValues(alpha: 0.22),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: FlutterLogo(size: size * 0.76),
+      child: Icon(
+        Icons.play_arrow_rounded,
+        color: const Color(0xFF09090D),
+        size: size * 0.78,
+      ),
     );
   }
 }
@@ -214,7 +229,7 @@ class HomePage extends StatelessWidget {
                   Positioned(right: 12, top: 13, child: Icon(Icons.play_circle_fill_rounded, size: 112, color: Colors.white.withValues(alpha: 0.12))),
                   Positioned(left: 18, top: 17, child: Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5), decoration: BoxDecoration(color: pvYellow, borderRadius: BorderRadius.circular(20)), child: const Text('PLAYVEX PICKS', style: TextStyle(color: Colors.black, fontSize: 9, fontWeight: FontWeight.w900, letterSpacing: 1)))),
                   const Positioned(left: 18, bottom: 19, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('Something great\\nto watch next.', style: TextStyle(fontSize: 25, height: 1.08, fontWeight: FontWeight.w900)),
+                    Text('Something great\nto watch next.', style: TextStyle(fontSize: 25, height: 1.08, fontWeight: FontWeight.w900)),
                     SizedBox(height: 7),
                     Text('Discover videos, music and more', style: TextStyle(color: Colors.white70, fontSize: 11)),
                   ])),
@@ -238,7 +253,7 @@ class HomePage extends StatelessWidget {
               CategoryTile(icon: Icons.music_note_rounded, title: 'Music', color: Color(0xFFFFC83D), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Music')))),
               CategoryTile(icon: Icons.live_tv_rounded, title: 'Live TV', color: Color(0xFF8C72FF), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Live TV')))),
               CategoryTile(icon: Icons.sports_esports_rounded, title: 'Gaming', color: Color(0xFF39BDA5), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Gaming')))),
-              CategoryTile(icon: Icons.play_circle_rounded, title: 'Videos', color: Color(0xFF5EA5FF), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage(initialGroup: 'Favorite')))),
+              CategoryTile(icon: Icons.play_circle_rounded, title: 'Videos', color: Color(0xFF5EA5FF), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const Scaffold(appBar: AppBar(title: Text('PLAYVEX Videos')), body: SafeArea(child: SingleChildScrollView(child: LiveVideoFeed())))))),
             ],
           )),
         ),
