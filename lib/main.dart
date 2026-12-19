@@ -6,6 +6,7 @@ import 'package:flutter_sharing_intent/model/sharing_file.dart';
 
 import 'browser_page.dart';
 import 'shared_link_page.dart';
+import 'sites_page.dart';
 
 void main() {
   runApp(const PlayvexApp());
@@ -157,6 +158,11 @@ class HomePage extends StatelessWidget {
                   ],
                 ),
                 const Spacer(),
+                IconButton(
+                  tooltip: 'Sites',
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage())),
+                  icon: const Icon(Icons.apps_rounded, color: pvYellow, size: 25),
+                ),
                 IconButton(
                   tooltip: 'Search',
                   onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BrowserPage())),
