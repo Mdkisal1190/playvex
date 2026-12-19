@@ -9,11 +9,11 @@ class SharedLinkPage extends StatelessWidget {
   const SharedLinkPage({super.key, required this.sharedContent});
 
   String? get sharedUrl {
-    final match = RegExp(r'https?://[^\\s]+', caseSensitive: false)
+    final match = RegExp(r'https?://[^\s]+', caseSensitive: false)
         .firstMatch(sharedContent);
     final raw = match?.group(0);
     if (raw == null) return null;
-    final cleaned = raw.replaceAll(RegExp(r'[),.\\]}]+$'), '');
+    final cleaned = raw.replaceAll(RegExp(r'[),.\]}]+$'), '');
     final uri = Uri.tryParse(cleaned);
     if (uri == null || !uri.hasAuthority ||
         (uri.scheme != 'https' && uri.scheme != 'http')) {
