@@ -156,16 +156,6 @@ class HomePage extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Text('PLAYVEX', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-                        const SizedBox(width: 7),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: pvYellow.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: pvYellow.withValues(alpha: 0.45)),
-                          ),
-                          child: const Text('v0.2', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: pvYellow)),
-                        ),
                       ],
                     ),
                     const Text('PLAY MORE. DISCOVER MORE.', style: TextStyle(fontSize: 8, color: pvMuted, letterSpacing: 1.1)),
@@ -404,10 +394,40 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EmptyState(
-      icon: Icons.account_circle_rounded,
-      title: 'Welcome to PLAYVEX',
-      message: 'Sign in and cloud sync will be added in a future milestone.',
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
+      children: [
+        const Text('Profile', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 8),
+        const Text('Your PLAYVEX account and app settings.', style: TextStyle(color: pvMuted, fontSize: 12)),
+        const SizedBox(height: 24),
+        const ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: CircleAvatar(
+            backgroundColor: pvCard,
+            child: Icon(Icons.account_circle_rounded, color: pvYellow),
+          ),
+          title: Text('Welcome to PLAYVEX'),
+          subtitle: Text('Sign in and cloud sync will be added in a future milestone.'),
+        ),
+        const SizedBox(height: 12),
+        const Divider(color: pvCard),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.info_outline_rounded, color: pvYellow),
+          title: const Text('About PLAYVEX'),
+          subtitle: const Text('App information and version'),
+          trailing: const Icon(Icons.chevron_right_rounded, color: pvMuted),
+          onTap: () {
+            showAboutDialog(
+              context: context,
+              applicationName: 'PLAYVEX',
+              applicationVersion: '0.2.0',
+              applicationLegalese: 'PLAY MORE. DISCOVER MORE.',
+            );
+          },
+        ),
+      ],
     );
   }
 }
