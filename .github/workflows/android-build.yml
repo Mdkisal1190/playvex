@@ -30,6 +30,68 @@ jobs:
       - name: Configure Android share intents
         run: dart run flutter_sharing_intent:setup --android
 
+      - name: Configure permanent Android signing
+        env:
+          PLAYVEX_KEYSTORE_BASE64: ${{ secrets.PLAYVEX_KEYSTORE_BASE64 }}
+          PLAYVEX_STORE_PASSWORD: ${{ secrets.PLAYVEX_STORE_PASSWORD }}
+          PLAYVEX_KEY_PASSWORD: ${{ secrets.PLAYVEX_KEY_PASSWORD }}
+          PLAYVEX_KEY_ALIAS: ${{ secrets.PLAYVEX_KEY_ALIAS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in PLAYVEX_KEYSTORE_BASE64 PLAYVEX_STORE_PASSWORD PLAYVEX_KEY_PASSWORD PLAYVEX_KEY_ALIAS; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing required GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+          KEYSTORE_PATH="$RUNNER_TEMP/playvex-upload.jks"
+          printf '%s' "$PLAYVEX_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          chmod 600 "$KEYSTORE_PATH"
+          echo "PLAYVEX_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          if [ -f android/app/build.gradle.kts ]; then
+            cat >> android/app/build.gradle.kts <<'GRADLE'
+          
+          android {
+              signingConfigs {
+                  create("playvexRelease") {
+                      storeFile = file(System.getenv("PLAYVEX_KEYSTORE_PATH")!!)
+                      storePassword = System.getenv("PLAYVEX_STORE_PASSWORD")!!
+                      keyAlias = System.getenv("PLAYVEX_KEY_ALIAS")!!
+                      keyPassword = System.getenv("PLAYVEX_KEY_PASSWORD")!!
+                  }
+              }
+              buildTypes {
+                  getByName("release") {
+                      signingConfig = signingConfigs.getByName("playvexRelease")
+                  }
+              }
+          }
+          GRADLE
+          elif [ -f android/app/build.gradle ]; then
+            cat >> android/app/build.gradle <<'GRADLE'
+          
+          android {
+              signingConfigs {
+                  playvexRelease {
+                      storeFile file(System.getenv('PLAYVEX_KEYSTORE_PATH'))
+                      storePassword System.getenv('PLAYVEX_STORE_PASSWORD')
+                      keyAlias System.getenv('PLAYVEX_KEY_ALIAS')
+                      keyPassword System.getenv('PLAYVEX_KEY_PASSWORD')
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.playvexRelease
+                  }
+              }
+          }
+          GRADLE
+          else
+            echo "::error::Could not find generated Android app Gradle file"
+            exit 1
+          fi
+
       - name: Format Dart source
         run: dart format lib
 
@@ -39,15 +101,28 @@ jobs:
       - name: Run Flutter tests
         run: flutter test
 
-      - name: Build debug APK
-        run: flutter build apk --debug
+      - name: Read app version
+        id: version
+        shell: bash
+        run: |
+          APP_VERSION="$(sed -n 's/^version: \\([^+]*\\)+.*/\\1/p' pubspec.yaml)"
+          if [ -z "$APP_VERSION" ]; then
+            echo "::error::Could not read app version from pubspec.yaml"
+            exit 1
+          fi
+          echo "app_version=$APP_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build signed release APK
+        run: flutter build apk --release
 
       - name: Name versioned APK
-        run: cp build/app/outputs/flutter-apk/app-debug.apk build/app/outputs/flutter-apk/PLAYVEX-v0.2.0.apk
+        env:
+          APP_VERSION: ${{ steps.version.outputs.app_version }}
+        run: cp build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/PLAYVEX-v${APP_VERSION}.apk"
 
       - name: Upload versioned APK
         uses: actions/upload-artifact@v4
         with:
-          name: PLAYVEX-v0.2.0-Android
-          path: build/app/outputs/flutter-apk/PLAYVEX-v0.2.0.apk
+          name: PLAYVEX-v${{ steps.version.outputs.app_version }}-Android
+          path: build/app/outputs/flutter-apk/PLAYVEX-v${{ steps.version.outputs.app_version }}.apk
           if-no-files-found: error
