@@ -69,7 +69,7 @@ class _MainShellState extends State<MainShell> {
           file.type == SharedMediaType.TEXT,
       orElse: () => files.first,
     );
-    final content = item.value.trim();
+    final content = (item.value ?? '').trim();
     if (content.isEmpty) return;
     Navigator.of(context).push(
       MaterialPageRoute(
