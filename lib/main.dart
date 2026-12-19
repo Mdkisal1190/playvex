@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_sharing_intent/flutter_sharing_intent.dart';\n\nimport 'browser_page.dart';
+import 'package:flutter_sharing_intent/flutter_sharing_intent.dart';
+
+import 'browser_page.dart';
 import 'shared_link_page.dart';
 
 void main() {
