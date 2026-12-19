@@ -18,7 +18,7 @@ const Color pvRed = Color(0xFFFF343D);
 const Color pvYellow = Color(0xFFFFD43B);
 const Color pvMuted = Color(0xFF9A9AA8);
 
-/// The in-app mark mirrors the white play triangle used by the Android launcher icon.
+/// Matches the default PLAYVEX launcher icon: white rounded square with Flutter mark.
 class PlayvexLogo extends StatelessWidget {
   final double size;
   final double radius;
@@ -30,34 +30,14 @@ class PlayvexLogo extends StatelessWidget {
     return Container(
       width: size,
       height: size,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
+        color: Colors.white,
         borderRadius: BorderRadius.circular(radius),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [pvRed, Color(0xFFFF743B)],
-        ),
       ),
-      child: CustomPaint(painter: _PlayvexMarkPainter()),
+      child: FlutterLogo(size: size * 0.76),
     );
   }
-}
-
-class _PlayvexMarkPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final scaleX = size.width / 108;
-    final scaleY = size.height / 108;
-    final mark = Path()
-      ..moveTo(39 * scaleX, 27 * scaleY)
-      ..lineTo(39 * scaleX, 81 * scaleY)
-      ..lineTo(81 * scaleX, 54 * scaleY)
-      ..close();
-    canvas.drawPath(mark, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class PlayvexApp extends StatelessWidget {
