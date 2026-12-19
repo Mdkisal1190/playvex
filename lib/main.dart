@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';\n\nimport 'browser_page.dart';
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_sharing_intent/flutter_sharing_intent.dart';\n\nimport 'browser_page.dart';
+import 'shared_link_page.dart';
 
 void main() {
   runApp(const PlayvexApp());
@@ -44,6 +48,38 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int selectedIndex = 0;
+  StreamSubscription<List<SharedFile>>? _shareSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _shareSubscription = FlutterSharingIntent.instance.sharedFiles.listen(
+      _handleSharedFiles,
+      onError: (Object error) => debugPrint('PLAYVEX share error: $error'),
+    );
+  }
+
+  void _handleSharedFiles(List<SharedFile> files) {
+    if (!mounted || files.isEmpty) return;
+    final item = files.firstWhere(
+      (file) => file.type == SharedMediaType.URL ||
+          file.type == SharedMediaType.TEXT,
+      orElse: () => files.first,
+    );
+    final content = item.value.trim();
+    if (content.isEmpty) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => SharedLinkPage(sharedContent: content),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _shareSubscription?.cancel();
+    super.dispose();
+  }
   final pages = const [
     HomePage(),
     ExplorePage(),
