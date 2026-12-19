@@ -243,19 +243,14 @@ class HomePage extends StatelessWidget {
           )),
         ),
         const SliverToBoxAdapter(child: LiveVideoFeed()),
-        const SliverToBoxAdapter(child: SectionHeading(title: 'Keep discovering', action: '')),
-        SliverToBoxAdapter(
-          child: SizedBox(height: 142, child: ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            scrollDirection: Axis.horizontal,
-            children: const [
-              DiscoveryTile(title: 'Movie world', subtitle: 'Stories worth exploring', icon: Icons.local_movies_rounded, tint: Color(0xFF583A50)),
-              DiscoveryTile(title: 'Audio zone', subtitle: 'Find your next soundtrack', icon: Icons.headphones_rounded, tint: Color(0xFF3D4C68)),
-              DiscoveryTile(title: 'Live & more', subtitle: 'Explore live entertainment', icon: Icons.live_tv_rounded, tint: Color(0xFF4D5A3A)),
-            ],
-          )),
+        const SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(18, 14, 18, 25),
+            child: Center(
+              child: Text('Choose a category above to open its real source.', textAlign: TextAlign.center, style: TextStyle(color: pvMuted, fontSize: 11)),
+            ),
+          ),
         ),
-        const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.fromLTRB(18, 14, 18, 25), child: Center(child: Text('More discoveries coming to PLAYVEX', style: TextStyle(color: pvMuted, fontSize: 11))))),
       ],
     );
   }
@@ -419,31 +414,33 @@ class _ExplorePageState extends State<ExplorePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('Explore', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
-          const SizedBox(height: 6),
-          const Text('Find something worth pressing play for.', style: TextStyle(color: pvMuted, fontSize: 12)),
-          const SizedBox(height: 20),
-          TextField(
-            controller: controller,
-            decoration: InputDecoration(
-              hintText: 'Search movies, music and more',
-              prefixIcon: const Icon(Icons.search_rounded),
-              filled: true,
-              fillColor: pvSurface,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+    return CustomScrollView(
+      slivers: [
+        const SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20, 24, 20, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Explore', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+                SizedBox(height: 6),
+                Text('Live videos from the connected public source.', style: TextStyle(color: pvMuted, fontSize: 12)),
+              ],
             ),
           ),
-          const SizedBox(height: 22),
-          const Text('Browse', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 12),
-          const Expanded(child: Center(child: Text('Your discoveries will appear here.', style: TextStyle(color: pvMuted)))),
-        ],
-      ),
+        ),
+        const SliverToBoxAdapter(child: LiveVideoFeed()),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SitesHubPage())),
+              icon: const Icon(Icons.apps_rounded),
+              label: const Text('Browse official websites'),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -469,7 +466,7 @@ class LibraryPage extends StatelessWidget {
     return const EmptyState(
       icon: Icons.bookmark_rounded,
       title: 'Your library',
-      message: 'Save your favourite media and find it here.',
+      message: 'Saved media is not connected yet. This section will become active when the save feature is implemented.',
     );
   }
 }
