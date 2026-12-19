@@ -105,7 +105,7 @@ jobs:
         id: version
         shell: bash
         run: |
-          APP_VERSION="$(sed -n 's/^version: \\([^+]*\\)+.*/\\1/p' pubspec.yaml)"
+          APP_VERSION="$(awk -F'[ +]' '/^version:/{print $2}' pubspec.yaml)"
           if [ -z "$APP_VERSION" ]; then
             echo "::error::Could not read app version from pubspec.yaml"
             exit 1
