@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';\n\nimport 'browser_page.dart';
 
 void main() {
   runApp(const PlayvexApp());
@@ -137,7 +137,7 @@ class HomePage extends StatelessWidget {
                     onPressed: () {},
                     style: FilledButton.styleFrom(backgroundColor: pvRed, foregroundColor: Colors.white),
                     icon: const Icon(Icons.explore_rounded, size: 18),
-                    label: const Text('Explore now'),
+                    label: const Text('Open browser'),
                   ),
                 ],
               ),
