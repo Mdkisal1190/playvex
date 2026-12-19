@@ -7,6 +7,7 @@ import 'package:flutter_sharing_intent/model/sharing_file.dart';
 import 'browser_page.dart';
 import 'shared_link_page.dart';
 import 'sites_page.dart';
+import 'video_feed.dart';
 
 void main() {
   runApp(const PlayvexApp());
@@ -241,21 +242,7 @@ class HomePage extends StatelessWidget {
             ],
           )),
         ),
-        const SliverToBoxAdapter(child: SectionHeading(title: 'Trending now', action: '')),
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          sliver: SliverGrid(
-            delegate: SliverChildListDelegate(const [
-              HomeVideoCard(title: 'Explore the world', subtitle: 'Travel • Featured', icon: Icons.landscape_rounded, colors: [Color(0xFF345B65), Color(0xFF182A3A)], duration: '08:24'),
-              HomeVideoCard(title: 'The sound of music', subtitle: 'Music • Mix', icon: Icons.graphic_eq_rounded, colors: [Color(0xFF70405D), Color(0xFF30223F)], duration: '12:06'),
-              HomeVideoCard(title: 'Beyond the stars', subtitle: 'Science • Discovery', icon: Icons.auto_awesome_rounded, colors: [Color(0xFF3D477C), Color(0xFF20233E)], duration: '06:48'),
-              HomeVideoCard(title: 'Game highlights', subtitle: 'Gaming • Spotlight', icon: Icons.sports_esports_rounded, colors: [Color(0xFF6A4D2E), Color(0xFF30251F)], duration: '10:15'),
-            ]),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, mainAxisSpacing: 17, crossAxisSpacing: 12, childAspectRatio: 0.91,
-            ),
-          ),
-        ),
+        const SliverToBoxAdapter(child: LiveVideoFeed()),
         const SliverToBoxAdapter(child: SectionHeading(title: 'Keep discovering', action: '')),
         SliverToBoxAdapter(
           child: SizedBox(height: 142, child: ListView(
