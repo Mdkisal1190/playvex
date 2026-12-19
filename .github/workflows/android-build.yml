@@ -113,6 +113,10 @@ jobs:
           echo "app_version=$APP_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Build signed release APK
+        env:
+          PLAYVEX_STORE_PASSWORD: ${{ secrets.PLAYVEX_STORE_PASSWORD }}
+          PLAYVEX_KEY_PASSWORD: ${{ secrets.PLAYVEX_KEY_PASSWORD }}
+          PLAYVEX_KEY_ALIAS: ${{ secrets.PLAYVEX_KEY_ALIAS }}
         run: flutter build apk --release
 
       - name: Name versioned APK
