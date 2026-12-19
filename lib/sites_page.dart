@@ -75,8 +75,13 @@ const List<SiteShortcut> _builtInSites = [
   SiteShortcut(id: 'olympics', name: 'Olympics', url: 'https://olympics.com', group: 'Sports', icon: Icons.emoji_events_rounded, tint: Color(0xFFFFC85B)),
   SiteShortcut(id: 'twitch', name: 'Twitch', url: 'https://www.twitch.tv', group: 'Gaming', icon: Icons.sports_esports_rounded, tint: Color(0xFFAA83F4)),
   SiteShortcut(id: 'steam', name: 'Steam', url: 'https://store.steampowered.com', group: 'Gaming', icon: Icons.videogame_asset_rounded, tint: Color(0xFF8EA8C7)),
+  SiteShortcut(id: 'spotify', name: 'Spotify', url: 'https://open.spotify.com', group: 'Music', icon: Icons.headphones_rounded, tint: Color(0xFF55C878)),
+  SiteShortcut(id: 'soundcloud', name: 'SoundCloud', url: 'https://soundcloud.com', group: 'Music', icon: Icons.graphic_eq_rounded, tint: Color(0xFFFFA04A)),
+  SiteShortcut(id: 'applemusic', name: 'Apple Music', url: 'https://music.apple.com', group: 'Music', icon: Icons.music_note_rounded, tint: Color(0xFFE86D8E)),
+  SiteShortcut(id: 'netflix', name: 'Netflix', url: 'https://www.netflix.com', group: 'Movies & Shows', icon: Icons.movie_rounded, tint: Color(0xFFE84C55)),
   SiteShortcut(id: 'plex', name: 'Plex', url: 'https://www.plex.tv', group: 'Movies & Shows', icon: Icons.live_tv_rounded, tint: Color(0xFFE6B84E)),
-  SiteShortcut(id: 'pluto', name: 'Pluto TV', url: 'https://pluto.tv', group: 'Movies & Shows', icon: Icons.tv_rounded, tint: Color(0xFF8F83E8)),
+  SiteShortcut(id: 'pluto', name: 'Pluto TV', url: 'https://pluto.tv', group: 'Live TV', icon: Icons.tv_rounded, tint: Color(0xFF8F83E8)),
+  SiteShortcut(id: 'youtube-live', name: 'YouTube Live', url: 'https://www.youtube.com/live', group: 'Live TV', icon: Icons.live_tv_rounded, tint: Color(0xFFFF5555)),
 ];
 
 class SitesHubPage extends StatefulWidget {
@@ -98,7 +103,7 @@ class _SitesHubPageState extends State<SitesHubPage> {
 
   final List<String> _groups = const [
     'All', 'Favorite', 'Entertainment', 'Movies & Shows',
-    'Music', 'Sports', 'News', 'Gaming', 'Learning', 'My websites',
+    'Music', 'Live TV', 'Sports', 'News', 'Gaming', 'Learning', 'My websites',
   ];
 
   @override
