@@ -22,7 +22,7 @@ class _BrowserPageState extends State<BrowserPage> {
     super.initState();
     addressController.text = currentAddress;
     webController = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.disabled)
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (value) => setState(() => progress = value),
