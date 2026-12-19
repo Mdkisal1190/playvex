@@ -18,6 +18,48 @@ const Color pvRed = Color(0xFFFF343D);
 const Color pvYellow = Color(0xFFFFD43B);
 const Color pvMuted = Color(0xFF9A9AA8);
 
+/// The in-app mark mirrors the white play triangle used by the Android launcher icon.
+class PlayvexLogo extends StatelessWidget {
+  final double size;
+  final double radius;
+
+  const PlayvexLogo({super.key, this.size = 42, this.radius = 14});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [pvRed, Color(0xFFFF743B)],
+        ),
+      ),
+      child: CustomPaint(painter: _PlayvexMarkPainter()),
+    );
+  }
+}
+
+class _PlayvexMarkPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scaleX = size.width / 108;
+    final scaleY = size.height / 108;
+    final mark = Path()
+      ..moveTo(39 * scaleX, 27 * scaleY)
+      ..lineTo(39 * scaleX, 81 * scaleY)
+      ..lineTo(81 * scaleX, 54 * scaleY)
+      ..close();
+    canvas.drawPath(mark, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class PlayvexApp extends StatelessWidget {
   const PlayvexApp({super.key});
 
@@ -125,15 +167,7 @@ class HomePage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
             child: Row(
               children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    gradient: const LinearGradient(colors: [pvRed, Color(0xFFFF743B)]),
-                  ),
-                  child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 30),
-                ),
+                const PlayvexLogo(size: 42, radius: 14),
                 const SizedBox(width: 11),
                 const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
