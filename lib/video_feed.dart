@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:video_player/video_player.dart';
 
 import 'browser_page.dart';
-import 'main.dart' show pvBackground, pvCard, pvMuted, pvRed, pvSurface, pvYellow;
+import 'main.dart' show pvBackground, pvCard, pvMuted, pvRed, pvYellow;
 
 class NasaVideo {
   final String id;
