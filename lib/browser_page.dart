@@ -4,7 +4,9 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'main.dart' show pvBackground, pvCard, pvMuted, pvRed, pvSurface, pvYellow;
 
 class BrowserPage extends StatefulWidget {
-  const BrowserPage({super.key});
+  final String? initialUrl;
+
+  const BrowserPage({super.key, this.initialUrl});
 
   @override
   State<BrowserPage> createState() => _BrowserPageState();
@@ -15,11 +17,12 @@ class _BrowserPageState extends State<BrowserPage> {
   final addressController = TextEditingController();
   int progress = 0;
   bool hasError = false;
-  String currentAddress = 'https://www.google.com';
+  late String currentAddress;
 
   @override
   void initState() {
     super.initState();
+    currentAddress = widget.initialUrl ?? 'https://www.google.com';
     addressController.text = currentAddress;
     webController = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
