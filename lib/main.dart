@@ -152,8 +152,23 @@ class HomePage extends StatelessWidget {
                 const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('PLAYVEX', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-                    Text('PLAY MORE. DISCOVER MORE.', style: TextStyle(fontSize: 8, color: pvMuted, letterSpacing: 1.1)),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('PLAYVEX', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
+                        const SizedBox(width: 7),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: pvYellow.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(color: pvYellow.withValues(alpha: 0.45)),
+                          ),
+                          child: const Text('v0.2', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: pvYellow)),
+                        ),
+                      ],
+                    ),
+                    const Text('PLAY MORE. DISCOVER MORE.', style: TextStyle(fontSize: 8, color: pvMuted, letterSpacing: 1.1)),
                   ],
                 ),
                 const Spacer(),
